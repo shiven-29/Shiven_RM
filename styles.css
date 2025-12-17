@@ -1,0 +1,479 @@
+/* --- VARIABLES ET INITIALISATION --- */
+:root {
+    --color-bg: #0c0c0e;          /* Fond très sombre, presque noir */
+    --color-primary: #e5e5e5;     /* Texte principal clair */
+    --color-accent: #ff479e;      /* MAGENTA ÉLECTRIQUE (Sci-Fi) */
+    --color-secondary: #5a5a66;   /* Gris pour les sous-titres */
+    --color-cyan-glitch: #00ffff; /* Ajout du Cyan pour les contrastes du glitch */
+    
+    --font-title: 'Aldrich', sans-serif; /* Pour les titres techniques */
+    --font-main: 'Montserrat', sans-serif; /* Pour le corps de texte */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    font-family: var(--font-main);
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 0 5%;
+    overflow-x: hidden;
+    /* Effet "Grain" ou "Noise" sur le fond pour un look texturé et organique */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj4KICAgIDxmaWx0ZXIgaWQ9Im5vaXNlIj4KICAgICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjY1IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPgogICAgPC9maWx0ZXI+CiAgICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbmlzZSkiIG9wYWNpdHk9IjAuMDQiLz4KPC9zdmc+');
+    background-size: 300px 300px;
+}
+
+/* --- TYPOGRAPHIE ET TITRES --- */
+h1, h2, h3 {
+    font-family: var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: var(--color-accent);
+    margin-bottom: 50px;
+    padding-bottom: 10px;
+    /* Ligne néon */
+    border-bottom: 3px solid var(--color-accent); 
+    box-shadow: 0 5px 10px -5px rgba(255, 71, 158, 0.3); /* Ombre rose */
+    display: inline-block;
+}
+
+/* --- HEADER / NAVIGATION (Barre d'Entrée) --- */
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-bg);
+}
+
+.logo {
+    font-weight: 700;
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+/* NOUVEAU : Status du système */
+.system-status {
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px rgba(255, 71, 158, 0.5); /* Ombre rose */
+}
+
+nav a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    margin-left: 40px;
+    font-size: 0.9rem;
+    transition: color 0.3s, text-shadow 0.3s, border-bottom 0.3s;
+}
+
+nav a:hover,
+nav a.active { /* NOUVEAU : État actif de la navigation */
+    color: var(--color-accent) !important;
+    text-shadow: 0 0 8px var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 5px;
+}
+
+/* --- SECTION GÉNÉRALE --- */
+.content-section {
+    padding: 100px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- SECTION ACCUEIL (HERO) : IMPACT VISUEL --- */
+.full-screen-section {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative; 
+}
+
+/* NOUVEAU : Effet de Scanlines (Ancienne Dalle CRT) */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.2) 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.hero-text-container {
+    padding: 0 20px;
+    z-index: 2; 
+}
+
+.role-tag {
+    font-family: var(--font-title);
+    color: var(--color-accent);
+    letter-spacing: 5px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 7rem;
+    line-height: 0.9;
+    margin-bottom: 20px;
+}
+
+.main-title span {
+    display: block;
+    color: var(--color-primary);
+    transition: transform 0.2s;
+}
+
+/* Effet de Glitch plus prononcé */
+.glitch-text {
+    color: var(--color-accent); 
+    text-shadow: 0 0 5px rgba(255, 71, 158, 0.7);
+    animation: text-glitch 5s infinite alternate-reverse;
+}
+
+@keyframes text-glitch {
+    /* Utilisation du cyan et du magenta pour l'effet de séparation des couleurs */
+    0% { text-shadow: 2px 2px 0 var(--color-cyan-glitch), -2px -2px 0 var(--color-accent); transform: translate(1px, 1px); }
+    50% { text-shadow: -2px 2px 0 var(--color-cyan-glitch), 2px -2px 0 var(--color-accent); transform: translate(-1px, 1px); }
+    100% { text-shadow: 1px -1px 0 var(--color-cyan-glitch), -1px 1px 0 var(--color-accent); transform: translate(0, 0); } 
+}
+
+.main-title span:hover {
+    color: var(--color-accent);
+    text-shadow: 0 0 10px var(--color-accent);
+}
+
+.location-tag {
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+    margin-bottom: 40px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    animation: pulse 2s infinite;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+/* --- BOUTONS D'APPEL À L'ACTION (CTAs) --- */
+.cta-style-1 {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    padding: 15px 35px;
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    /* Ombre néon */
+    box-shadow: 0 0 20px rgba(255, 71, 158, 0.8);
+}
+.cta-style-1:hover {
+    background-color: #ff85c0; 
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 71, 158, 1);
+}
+
+.cta-style-2 {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--color-accent);
+    transition: all 0.2s;
+}
+.cta-style-2:hover {
+    color: var(--color-primary);
+    background-color: var(--color-accent);
+    padding: 2px 5px;
+}
+
+
+/* --- SECTION MANIFESTE (A PROPOS) --- */
+.manifeste-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 80px;
+}
+.manifeste-text p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+}
+.manifeste-text strong {
+    color: var(--color-primary);
+}
+.data-card {
+    border: 1px solid var(--color-secondary);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.data-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent);
+}
+.data-card h3 {
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    margin-bottom: 5px;
+}
+.data-card p {
+    font-family: var(--font-title);
+    font-size: 1rem;
+}
+
+/* --- SECTION MODULES (PROJETS) : ASYMETRIE ET CONTRASTE --- */
+.projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.project-module {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 40px;
+    /* Bordure accentuée et transition au survol */
+    border: 3px solid rgba(255, 71, 158, 0.2); 
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+.project-module:hover {
+    box-shadow: 0 0 20px rgba(255, 71, 158, 0.5);
+    transform: translateY(-5px);
+}
+
+.project-module.reverse {
+    direction: rtl; 
+}
+.project-module.reverse > * {
+    direction: ltr; 
+}
+
+.module-number {
+    font-size: 2.5rem;
+    color: var(--color-secondary);
+    opacity: 0.2;
+    font-family: var(--font-title);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.project-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+.project-info p {
+    margin-bottom: 15px;
+}
+.project-info .tech-stack {
+    font-family: var(--font-title);
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+/* --- AJUSTEMENT DES IMAGES DE PROJET --- */
+
+/* NOUVEAU : Augmente la hauteur du conteneur visuel pour plus d'impact */
+/* NOUVEAU : Le conteneur ne contient plus de bordures ni de fond pour laisser l'image s'afficher seule */
+.project-visual {
+    height: 350px; 
+    
+    /* Ces lignes sont retirées/commentées pour supprimer l'effet technique :
+    background-color: #1a1a1e;
+    border: 3px dashed var(--color-secondary); */
+    
+    display: block; 
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    overflow: hidden; 
+}
+
+/* NOUVEAU : Assurer que l'image s'adapte à la zone sans être coupée */
+.project-visual img {
+    width: 100%;
+    height: 100%;
+    /* Utilise 'contain' pour voir l'image entière, même si elle ne remplit pas l'espace */
+    object-fit: contain; 
+    display: block;
+}
+
+
+/* --- SECTION SCHEMA (COMPÉTENCES) --- */
+.section-subtitle {
+    color: var(--color-secondary);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.skills-map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+.skill-area {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 5px solid var(--color-accent);
+}
+.skill-area h3 {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+.skill-area ul {
+    list-style: none;
+}
+.skill-area li {
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+    gap: 10px; 
+}
+/* Styles des barres de compétences */
+.skill-bar-container {
+    background-color: var(--color-secondary);
+    width: 150px; 
+    height: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+.skill-bar {
+    height: 100%;
+    background-color: var(--color-accent);
+    width: 0; 
+    transition: width 1.5s ease-out; 
+    box-shadow: 0 0 8px var(--color-accent);
+}
+.skill-level {
+    font-family: var(--font-title);
+    color: var(--color-accent);
+    width: 50px;
+    text-align: right;
+}
+
+/* --- SECTION CONNEXION (CONTACT) --- */
+.contact-form-v2 {
+    display: flex;
+    flex-direction: column;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+.contact-form-v2 input,
+.contact-form-v2 textarea {
+    padding: 18px;
+    margin-bottom: 25px;
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-primary);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.contact-form-v2 input:focus,
+.contact-form-v2 textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 8px var(--color-accent);
+}
+.contact-form-v2 textarea {
+    min-height: 180px;
+}
+
+.footer-meta {
+    text-align: center;
+}
+.footer-meta a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-family: var(--font-title);
+    margin: 0 20px;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+.footer-meta a:hover {
+    color: var(--color-accent);
+    text-shadow: 0 0 5px var(--color-accent);
+}
+.separator {
+    color: var(--color-secondary);
+}
+
+/* --- MEDIA QUERIES (RÉACTIF) --- */
+@media (max-width: 900px) {
+    .main-title {
+        font-size: 4rem;
+    }
+    .system-status {
+        display: none; 
+    }
+    .manifeste-grid, .project-module, .skills-map {
+        grid-template-columns: 1fr;
+    }
+    .project-module.reverse {
+        direction: ltr; 
+    }
+    .project-module.reverse > * {
+        direction: ltr; 
+    }
+    .skill-bar-container {
+        width: 100px; 
+    }
+}
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+    nav a {
+        margin-left: 15px;
+    }
+}
