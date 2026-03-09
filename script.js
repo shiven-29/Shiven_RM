@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (targetSection) {
                 // Ajustement pour la barre de navigation fixe
-                const offset = navbar.offsetHeight; // Utilisation de la navbar pour l'offset
+                const offset = navbar.offsetHeight;
                 window.scrollTo({
                     top: targetSection.offsetTop - offset,
                     behavior: 'smooth'
@@ -24,8 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Mise en évidence du lien actif lors du défilement (Active Link State)
     const observerOptions = {
         root: null,
-        // La section devient active lorsqu'elle arrive sous la barre de navigation
-        rootMargin: `-${navbar.offsetHeight}px 0px -50% 0px`, 
+        rootMargin: `-${navbar.offsetHeight}px 0px -50% 0px`,
         threshold: 0.0
     };
 
@@ -47,8 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sectionObserver.observe(section);
     });
 
-
-    // 3. NOUVEAU : Animation des Barres de Compétence à l'Intersection
+    // 3. Animation des Barres de Compétence à l'Intersection
     const skillsSection = document.getElementById('schema');
     const skillBars = document.querySelectorAll('.skill-bar');
 
@@ -63,9 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 skillBars.forEach(bar => {
                     const level = bar.getAttribute('data-level');
-                    bar.style.width = level; // Déclenche l'animation CSS (transition)
+                    bar.style.width = level;
                 });
-                // Arrête d'observer après le premier déclenchement
                 observer.unobserve(entry.target);
             }
         });

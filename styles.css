@@ -1,13 +1,13 @@
 /* --- VARIABLES ET INITIALISATION --- */
 :root {
-    --color-bg: #0c0c0e;          /* Fond très sombre, presque noir */
-    --color-primary: #e5e5e5;     /* Texte principal clair */
-    --color-accent: #ff479e;      /* MAGENTA ÉLECTRIQUE (Sci-Fi) */
-    --color-secondary: #5a5a66;   /* Gris pour les sous-titres */
-    --color-cyan-glitch: #00ffff; /* Ajout du Cyan pour les contrastes du glitch */
-    
-    --font-title: 'Aldrich', sans-serif; /* Pour les titres techniques */
-    --font-main: 'Montserrat', sans-serif; /* Pour le corps de texte */
+    --color-bg: #0c0c0e;
+    --color-primary: #e5e5e5;
+    --color-accent: #ff479e;
+    --color-secondary: #5a5a66;
+    --color-cyan-glitch: #00ffff;
+
+    --font-title: 'Aldrich', sans-serif;
+    --font-main: 'Montserrat', sans-serif;
 }
 
 * {
@@ -24,7 +24,6 @@ body {
     min-height: 100vh;
     padding: 0 5%;
     overflow-x: hidden;
-    /* Effet "Grain" ou "Noise" sur le fond pour un look texturé et organique */
     background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj4KICAgIDxmaWx0ZXIgaWQ9Im5vaXNlIj4KICAgICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjY1IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgICAgPGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPgogICAgPC9maWx0ZXI+CiAgICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbmlzZSkiIG9wYWNpdHk9IjAuMDQiLz4KPC9zdmc+');
     background-size: 300px 300px;
 }
@@ -41,13 +40,12 @@ h2 {
     color: var(--color-accent);
     margin-bottom: 50px;
     padding-bottom: 10px;
-    /* Ligne néon */
-    border-bottom: 3px solid var(--color-accent); 
-    box-shadow: 0 5px 10px -5px rgba(255, 71, 158, 0.3); /* Ombre rose */
+    border-bottom: 3px solid var(--color-accent);
+    box-shadow: 0 5px 10px -5px rgba(255, 71, 158, 0.3);
     display: inline-block;
 }
 
-/* --- HEADER / NAVIGATION (Barre d'Entrée) --- */
+/* --- HEADER / NAVIGATION --- */
 #navbar {
     display: flex;
     justify-content: space-between;
@@ -66,12 +64,11 @@ h2 {
     letter-spacing: 3px;
 }
 
-/* NOUVEAU : Status du système */
 .system-status {
     font-size: 0.8rem;
     color: var(--color-accent);
     letter-spacing: 2px;
-    text-shadow: 0 0 5px rgba(255, 71, 158, 0.5); /* Ombre rose */
+    text-shadow: 0 0 5px rgba(255, 71, 158, 0.5);
 }
 
 nav a {
@@ -83,7 +80,7 @@ nav a {
 }
 
 nav a:hover,
-nav a.active { /* NOUVEAU : État actif de la navigation */
+nav a.active {
     color: var(--color-accent) !important;
     text-shadow: 0 0 8px var(--color-accent);
     border-bottom: 2px solid var(--color-accent);
@@ -97,7 +94,7 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     margin: 0 auto;
 }
 
-/* --- SECTION ACCUEIL (HERO) : IMPACT VISUEL --- */
+/* --- SECTION ACCUEIL (HERO) --- */
 .full-screen-section {
     min-height: 90vh;
     display: flex;
@@ -105,10 +102,9 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     justify-content: center;
     align-items: center;
     text-align: center;
-    position: relative; 
+    position: relative;
 }
 
-/* NOUVEAU : Effet de Scanlines (Ancienne Dalle CRT) */
 .scanlines {
     position: absolute;
     top: 0;
@@ -128,7 +124,7 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
 
 .hero-text-container {
     padding: 0 20px;
-    z-index: 2; 
+    z-index: 2;
 }
 
 .role-tag {
@@ -151,18 +147,16 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     transition: transform 0.2s;
 }
 
-/* Effet de Glitch plus prononcé */
 .glitch-text {
-    color: var(--color-accent); 
+    color: var(--color-accent);
     text-shadow: 0 0 5px rgba(255, 71, 158, 0.7);
     animation: text-glitch 5s infinite alternate-reverse;
 }
 
 @keyframes text-glitch {
-    /* Utilisation du cyan et du magenta pour l'effet de séparation des couleurs */
     0% { text-shadow: 2px 2px 0 var(--color-cyan-glitch), -2px -2px 0 var(--color-accent); transform: translate(1px, 1px); }
     50% { text-shadow: -2px 2px 0 var(--color-cyan-glitch), 2px -2px 0 var(--color-accent); transform: translate(-1px, 1px); }
-    100% { text-shadow: 1px -1px 0 var(--color-cyan-glitch), -1px 1px 0 var(--color-accent); transform: translate(0, 0); } 
+    100% { text-shadow: 1px -1px 0 var(--color-cyan-glitch), -1px 1px 0 var(--color-accent); transform: translate(0, 0); }
 }
 
 .main-title span:hover {
@@ -205,11 +199,10 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     border: 1px solid var(--color-accent);
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-    /* Ombre néon */
     box-shadow: 0 0 20px rgba(255, 71, 158, 0.8);
 }
 .cta-style-1:hover {
-    background-color: #ff85c0; 
+    background-color: #ff85c0;
     transform: scale(1.05);
     box-shadow: 0 0 30px rgba(255, 71, 158, 1);
 }
@@ -228,7 +221,6 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     padding: 2px 5px;
 }
 
-
 /* --- SECTION MANIFESTE (A PROPOS) --- */
 .manifeste-grid {
     display: grid;
@@ -243,6 +235,20 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
 .manifeste-text strong {
     color: var(--color-primary);
 }
+
+/* NOUVEAU : Projet Post-BUT */
+.post-but-box {
+    margin-top: 30px;
+    padding: 20px;
+    border-left: 3px solid var(--color-accent);
+    background-color: rgba(255, 71, 158, 0.05);
+}
+.highlight-title {
+    color: var(--color-accent);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
 .data-card {
     border: 1px solid var(--color-secondary);
     padding: 20px;
@@ -263,7 +269,7 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     font-size: 1rem;
 }
 
-/* --- SECTION MODULES (PROJETS) : ASYMETRIE ET CONTRASTE --- */
+/* --- SECTION MODULES (PROJETS) --- */
 .projects-container {
     display: flex;
     flex-direction: column;
@@ -276,8 +282,7 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     gap: 40px;
     background-color: rgba(255, 255, 255, 0.02);
     padding: 40px;
-    /* Bordure accentuée et transition au survol */
-    border: 3px solid rgba(255, 71, 158, 0.2); 
+    border: 3px solid rgba(255, 71, 158, 0.2);
     position: relative;
     overflow: hidden;
     transition: all 0.4s ease-in-out;
@@ -289,10 +294,10 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
 }
 
 .project-module.reverse {
-    direction: rtl; 
+    direction: rtl;
 }
 .project-module.reverse > * {
-    direction: ltr; 
+    direction: ltr;
 }
 
 .module-number {
@@ -308,41 +313,54 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     font-size: 1.5rem;
     margin-bottom: 15px;
 }
-.project-info p {
-    margin-bottom: 15px;
-}
-.project-info .tech-stack {
-    font-family: var(--font-title);
-    color: var(--color-accent);
+
+/* NOUVEAU : Style de l'analyse des projets */
+.project-analysis {
+    list-style: none;
     margin-bottom: 20px;
+    padding: 0;
+}
+.project-analysis li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--color-secondary);
+}
+.project-analysis strong {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
 }
 
-/* --- AJUSTEMENT DES IMAGES DE PROJET --- */
-
-/* NOUVEAU : Augmente la hauteur du conteneur visuel pour plus d'impact */
-/* NOUVEAU : Le conteneur ne contient plus de bordures ni de fond pour laisser l'image s'afficher seule */
+/* CONTENEUR VISUEL ET IMAGES */
 .project-visual {
-    height: 350px; 
-    
-    /* Ces lignes sont retirées/commentées pour supprimer l'effet technique :
-    background-color: #1a1a1e;
-    border: 3px dashed var(--color-secondary); */
-    
-    display: block; 
+    height: auto;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     color: var(--color-secondary);
     font-size: 0.9rem;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
-/* NOUVEAU : Assurer que l'image s'adapte à la zone sans être coupée */
 .project-visual img {
     width: 100%;
-    height: 100%;
-    /* Utilise 'contain' pour voir l'image entière, même si elle ne remplit pas l'espace */
-    object-fit: contain; 
+    max-height: 300px; /* Laisse de l'espace pour la légende */
+    object-fit: contain;
     display: block;
+    margin: 0 auto;
 }
 
+/* NOUVEAU : Légende des images */
+.image-caption {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    text-align: center;
+    margin-top: 15px;
+    opacity: 0.8;
+}
 
 /* --- SECTION SCHEMA (COMPÉTENCES) --- */
 .section-subtitle {
@@ -377,12 +395,12 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
-    gap: 10px; 
+    gap: 10px;
 }
-/* Styles des barres de compétences */
+
 .skill-bar-container {
     background-color: var(--color-secondary);
-    width: 150px; 
+    width: 150px;
     height: 8px;
     border-radius: 2px;
     overflow: hidden;
@@ -391,8 +409,8 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
 .skill-bar {
     height: 100%;
     background-color: var(--color-accent);
-    width: 0; 
-    transition: width 1.5s ease-out; 
+    width: 0;
+    transition: width 1.5s ease-out;
     box-shadow: 0 0 8px var(--color-accent);
 }
 .skill-level {
@@ -454,61 +472,19 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
         font-size: 4rem;
     }
     .system-status {
-        display: none; 
+        display: none;
     }
     .manifeste-grid, .project-module, .skills-map {
         grid-template-columns: 1fr;
     }
     .project-module.reverse {
-        direction: ltr; 
+        direction: ltr;
     }
     .project-module.reverse > * {
-        direction: ltr; 
+        direction: ltr;
     }
     .skill-bar-container {
-        width: 100px; 
-    }
-    /* --- AJOUTS POUR LA GRILLE D'EVALUATION --- */
-
-    /* Style pour la mise en avant du projet post-BUT */
-    .post-but-box {
-        margin-top: 30px;
-        padding: 20px;
-        border-left: 3px solid var(--color-accent);
-        background-color: rgba(255, 71, 158, 0.05);
-    }
-    .highlight-title {
-        color: var(--color-accent);
-        font-size: 1rem;
-        margin-bottom: 10px;
-    }
-
-    /* Style pour l'analyse des projets (contexte, tech, soft skills) */
-    .project-analysis {
-        list-style: none;
-        margin-bottom: 20px;
-        padding: 0;
-    }
-    .project-analysis li {
-        margin-bottom: 10px;
-        font-size: 0.95rem;
-        color: var(--color-secondary);
-    }
-    .project-analysis strong {
-        color: var(--color-primary);
-        font-family: var(--font-title);
-        font-size: 0.85rem;
-        letter-spacing: 1px;
-    }
-
-    /* Style pour les légendes des traces visuelles */
-    .image-caption {
-        font-family: var(--font-title);
-        font-size: 0.75rem !important; /* Force la taille pour la légende */
-        color: var(--color-accent);
-        text-align: center;
-        margin-top: 10px !important;
-        opacity: 0.8;
+        width: 100px;
     }
 }
 @media (max-width: 600px) {
@@ -518,5 +494,4 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     nav a {
         margin-left: 15px;
     }
-
 }
