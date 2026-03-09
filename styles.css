@@ -468,6 +468,48 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     .skill-bar-container {
         width: 100px; 
     }
+    /* --- AJOUTS POUR LA GRILLE D'EVALUATION --- */
+
+    /* Style pour la mise en avant du projet post-BUT */
+    .post-but-box {
+        margin-top: 30px;
+        padding: 20px;
+        border-left: 3px solid var(--color-accent);
+        background-color: rgba(255, 71, 158, 0.05);
+    }
+    .highlight-title {
+        color: var(--color-accent);
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    /* Style pour l'analyse des projets (contexte, tech, soft skills) */
+    .project-analysis {
+        list-style: none;
+        margin-bottom: 20px;
+        padding: 0;
+    }
+    .project-analysis li {
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        color: var(--color-secondary);
+    }
+    .project-analysis strong {
+        color: var(--color-primary);
+        font-family: var(--font-title);
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    /* Style pour les légendes des traces visuelles */
+    .image-caption {
+        font-family: var(--font-title);
+        font-size: 0.75rem !important; /* Force la taille pour la légende */
+        color: var(--color-accent);
+        text-align: center;
+        margin-top: 10px !important;
+        opacity: 0.8;
+    }
 }
 @media (max-width: 600px) {
     h2 {
@@ -476,4 +518,5 @@ nav a.active { /* NOUVEAU : État actif de la navigation */
     nav a {
         margin-left: 15px;
     }
+
 }
