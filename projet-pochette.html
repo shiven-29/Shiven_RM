@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pochette, Shiven Raj Mithalal</title>
+<meta name="claude:search" content="Portfolio numérique d'un étudiant en BUT Informatique : présentation, compétences du référentiel avec apprentissages critiques et preuves, fiches de projets et CV. Pages sobres gris argent et encre, avec un accent grenat et des poinçons octogonaux pour chaque compétence.">
+<meta name="description" content="Un PGI qui récupère les paiements d&#x27;une association et tient sa comptabilité, sans ressaisie. SAÉ de 3e année.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%238e1537' d='M28 0h44l28 28v44l-28 28H28L0 72V28z'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='900' font-size='50' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Shiven Raj Mithalal</a><nav aria-label="Menu principal"><ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="portfolio.html">Portfolio d'apprentissage</a></li><li><a href="realisations.html" aria-current="page">Réalisations</a></li><li><a href="CV-Shiven.pdf">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<main id="contenu">
+<article class="wrap">
+<div class="page-head"><h1>Pochette, la compta d'une association</h1><p class="lead">Un PGI qui récupère les paiements d'une association et tient sa comptabilité, sans ressaisie. SAÉ de 3e année.</p><div class="marks" style="margin-top:1.5rem"><a class="mark " href="portfolio.html#c1" title="Compétence 1 : Réaliser un développement d'application"><span aria-hidden="true">C1</span><span class="sr">Compétence 1 : Réaliser un développement d'application</span></a><a class="mark " href="portfolio.html#c4" title="Compétence 4 : Gérer des données de l'information"><span aria-hidden="true">C4</span><span class="sr">Compétence 4 : Gérer des données de l'information</span></a><a class="mark " href="portfolio.html#c5" title="Compétence 5 : Conduire un projet"><span aria-hidden="true">C5</span><span class="sr">Compétence 5 : Conduire un projet</span></a><a class="mark " href="portfolio.html#c6" title="Compétence 6 : Collaborer au sein d'une équipe informatique"><span aria-hidden="true">C6</span><span class="sr">Compétence 6 : Collaborer au sein d'une équipe informatique</span></a></div></div>
+<dl class="facts"><div><dt>Cadre</dt><dd>SAÉ de BUT3, tuteur M. Chollet</dd></div><div><dt>Durée</dt><dd>Depuis septembre 2026, travail par sprints</dd></div><div><dt>Équipe</dt><dd>4 : Shiven, Nathan, Adrien, Louka</dd></div><div><dt>Mon rôle</dt><dd>UX/UI, charte graphique, modèle de données</dd></div></dl>
+<figure class="trace"><img src="pochette.webp" alt="Le tableau de bord en style Classeur, la maquette choisie par les trésoriers (avant que l&#x27;application prenne le nom Pochette). Dessous : le code couleur et le trajet d&#x27;un paiement."><div style="margin-top:1rem"><div class="panel"><ul class="swatches"><li style="--c:var(--note-yellow)"><b>Jaune</b><br>ce qui est à faire</li><li style="--c:var(--note-green)"><b>Vert</b><br>l'argent qui entre</li><li style="--c:var(--note-pink)"><b>Rose</b><br>l'argent qui sort</li><li style="--c:var(--note-blue)"><b>Bleu</b><br>le budget</li></ul><ol class="flow" style="margin-top:2rem"><li>Un paiement arrive de HelloAsso ou Billetweb</li><li>La vente est enregistrée une seule fois</li><li>Une écriture équilibrée est créée</li><li>Le trésorier suit tout sur le tableau de bord</li></ol></div></div><figcaption>Le tableau de bord en style Classeur, la maquette choisie par les trésoriers (avant que l'application prenne le nom Pochette). Dessous : le code couleur et le trajet d'un paiement.</figcaption></figure>
+
+<div style="margin-top:3rem">
+<div class="block"><h2>Contexte</h2><div class="prose"><p>Les trésoriers bénévoles saisissent trois fois le même paiement : fichier des adhérents, comptabilité, mail de bienvenue. Nous le vivons au BDE Informatique, dont je suis membre.</p><p>Pochette reçoit les paiements (HelloAsso, Billetweb ou saisie manuelle), les transforme en écritures et donne au trésorier un tableau de bord.</p></div></div>
+<div class="block"><h2>Contraintes</h2><div class="prose"><ul><li>Utilisateur non comptable, qui dispose de quelques minutes par semaine</li><li>Interopérabilité avec des systèmes externes : API REST, JSON, OAuth 2.0</li><li>Module de gestion développé par l'équipe, plutôt que Dolibarr</li><li>Données personnelles : RGPD, cloisonnement entre associations</li></ul></div></div>
+<div class="block"><h2>Ce que j'ai fait</h2><div class="prose"><ul><li>Charte graphique « Classeur » : une couleur correspond à un seul sens, dans toute l'application</li><li>Tableau de bord et graphiques, budget prévisionnel, clôture d'exercice, mode sombre</li><li>Gamification : visite guidée, badges, score de santé des comptes</li><li>Modélisation de la base PostgreSQL avec Prisma : une cinquantaine de tables en huit domaines</li></ul></div></div>
+<div class="block"><h2>Une difficulté</h2><div class="prose"><p>La première maquette était jolie mais trop comptable : jargon, menu chargé, tout au même niveau.</p><p><strong>Ma réponse :</strong> Nous avons comparé quatre styles, gardé deux, puis demandé leur avis à deux trésoriers d'association. Les deux ont choisi « Classeur ». L'application dit « Adhésion » et non « crédit 756 ».</p></div></div>
+<div class="block"><h2>Compétences techniques</h2><div class="prose"><ul><li>PostgreSQL, Prisma, TypeScript</li><li>Intégration d'API et webhooks</li><li>UX/UI, accessibilité WCAG AA</li><li>Git et GitLab</li></ul></div></div>
+<div class="block"><h2>Compétences humaines</h2><div class="prose"><ul><li>Défendre un choix de design avec des retours d'utilisateurs</li><li>Présenter le projet à l'oral devant un jury</li><li>Répartir le travail à quatre et intégrer le code des autres</li></ul></div></div>
+<div class="block"><h2>Apprentissages critiques</h2><div class="prose"><ul><li>C1 niveau 3, AC 1 et AC 3</li><li>C4 niveau 2, AC 2 et AC 3</li><li>C5 niveau 3, AC 1 et AC 2</li><li>C6 niveau 3, AC 4</li></ul><p><a href="portfolio.html">Voir le détail dans le portfolio d’apprentissage</a></p></div></div>
+<div class="block"><h2>Mon bilan</h2><div class="prose"><p>Deux avis, c'est peu. Les tests avec de vrais trésoriers sur trois tâches sans aide restent à faire : c'est ma prochaine étape.</p></div></div>
+</div>
+<nav class="pager" aria-label="Autres réalisations"><a href="projet-pokemon-tcg.html">Précédent : Pokémon TCG</a><a href="projet-annuaire-symfony.html">Suivant : Annuaire Symfony</a></nav>
+</article>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+<div class="split">
+<div><h2>Me contacter</h2><p>Je cherche un stage de 16 semaines à partir du 5 avril 2027, à Montpellier.</p>
+<ul><li><a href="mailto:mithalalshiven@gmail.com">mithalalshiven@gmail.com</a></li><li><a href="tel:+33633911573">06 33 91 15 73</a></li><li><a href="https://www.linkedin.com/in/shiven-raj-mithalal-7871b6347">LinkedIn</a></li><li><a href="https://github.com/shiven-29">GitHub</a></li></ul></div>
+<form action="https://formspree.io/f/meerepla" method="POST">
+<label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+<label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="full">Message<textarea name="message" required></textarea></label>
+<button class="btn" type="submit">Envoyer le message</button>
+</form>
+</div>
+<p class="legal">Portfolio de BUT Informatique, IUT de Montpellier-Sète, 2026-2027.</p>
+</div></footer>
+</body>
+</html>

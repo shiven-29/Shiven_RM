@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annuaire Symfony, Shiven Raj Mithalal</title>
+<meta name="claude:search" content="Portfolio numérique d'un étudiant en BUT Informatique : présentation, compétences du référentiel avec apprentissages critiques et preuves, fiches de projets et CV. Pages sobres gris argent et encre, avec un accent grenat et des poinçons octogonaux pour chaque compétence.">
+<meta name="description" content="Un annuaire de profils avec comptes, rôles et visibilité réglable. Mon lot : tout le cycle de vie du compte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%238e1537' d='M28 0h44l28 28v44l-28 28H28L0 72V28z'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='900' font-size='50' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Shiven Raj Mithalal</a><nav aria-label="Menu principal"><ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="portfolio.html">Portfolio d'apprentissage</a></li><li><a href="realisations.html" aria-current="page">Réalisations</a></li><li><a href="CV-Shiven.pdf">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<main id="contenu">
+<article class="wrap">
+<div class="page-head"><h1>Annuaire en ligne sous Symfony</h1><p class="lead">Un annuaire de profils avec comptes, rôles et visibilité réglable. Mon lot : tout le cycle de vie du compte.</p><div class="marks" style="margin-top:1.5rem"><a class="mark " href="portfolio.html#c1" title="Compétence 1 : Réaliser un développement d'application"><span aria-hidden="true">C1</span><span class="sr">Compétence 1 : Réaliser un développement d'application</span></a><a class="mark " href="portfolio.html#c2" title="Compétence 2 : Optimiser des applications"><span aria-hidden="true">C2</span><span class="sr">Compétence 2 : Optimiser des applications</span></a><a class="mark " href="portfolio.html#c6" title="Compétence 6 : Collaborer au sein d'une équipe informatique"><span aria-hidden="true">C6</span><span class="sr">Compétence 6 : Collaborer au sein d'une équipe informatique</span></a></div></div>
+<dl class="facts"><div><dt>Cadre</dt><dd>Projet noté de BUT3, développement web</dd></div><div><dt>Durée</dt><dd>5 semaines, rendu le 25 octobre 2026</dd></div><div><dt>Équipe</dt><dd>3, un lot fonctionnel chacun</dd></div><div><dt>Mon rôle</dt><dd>Compte et authentification</dd></div></dl>
+<figure class="trace"><img src="annuaire.webp" alt="La page d&#x27;accueil de l&#x27;annuaire en ligne, avec la recherche et les filtres. Dessous : la vérification en temps réel que j&#x27;ai développée."><div style="margin-top:1rem"><div class="panel"><ol class="flow"><li>L'utilisateur tape son login</li><li>Stimulus attend 500 ms sans frappe</li><li>fetch appelle <code>/api/check-availability</code></li><li>Le serveur répond en JSON : disponible ou non</li><li>Le champ passe au vert ou au rouge</li></ol></div></div><figcaption>La page d'accueil de l'annuaire en ligne, avec la recherche et les filtres. Dessous : la vérification en temps réel que j'ai développée.</figcaption></figure>
+<div class="actions"><a class="btn ghost" href="https://webinfo.iutmontp.univ-montp2.fr/~duhautn/annuaire_projet/public/">Voir l'application</a></div>
+<div style="margin-top:3rem">
+<div class="block"><h2>Contexte</h2><div class="prose"><p>Application web où chacun crée un profil, choisit sa visibilité et consulte l'annuaire. Un administrateur modère.</p><p>Nous avons découpé le travail par fonctionnalité et non par couche technique, pour que chacun touche à toute la pile.</p></div></div>
+<div class="block"><h2>Contraintes</h2><div class="prose"><ul><li>Un oral individuel qui pèse lourd : savoir défendre son code</li><li>Contrôleurs légers, logique placée dans des services</li><li>Une branche par fonctionnalité, relue par un autre membre</li></ul></div></div>
+<div class="block"><h2>Ce que j'ai fait</h2><div class="prose"><ul><li>Inscription avec double saisie et mot de passe fort, haché côté serveur</li><li>Connexion, déconnexion et suppression de compte protégée par jeton CSRF</li><li>Vérification en direct du login et de l'e-mail avec Stimulus</li><li>Date de dernière connexion mise à jour par un écouteur d'événement</li><li>Deux commandes console pour créer et supprimer un utilisateur</li></ul></div></div>
+<div class="block"><h2>Une difficulté</h2><div class="prose"><p>Vérifier la disponibilité d'un login à chaque touche aurait envoyé une requête par caractère.</p><p><strong>Ma réponse :</strong> J'ai ajouté un délai de 500 ms : la requête part seulement quand la saisie s'arrête. Le même contrôleur sert à mon coéquipier pour l'édition du profil.</p></div></div>
+<div class="block"><h2>Compétences techniques</h2><div class="prose"><ul><li>Symfony, Doctrine, Twig</li><li>Stimulus et fetch</li><li>Sécurité : hachage, CSRF, rôles</li></ul></div></div>
+<div class="block"><h2>Compétences humaines</h2><div class="prose"><ul><li>Écrire un composant réutilisable pour un coéquipier</li><li>Documenter ma contribution</li><li>Relire le code des autres</li></ul></div></div>
+<div class="block"><h2>Apprentissages critiques</h2><div class="prose"><ul><li>C1 niveau 3, AC 1</li><li>C2 niveau 2, AC 3</li><li>C6 niveau 2, AC 3</li></ul><p><a href="portfolio.html">Voir le détail dans le portfolio d’apprentissage</a></p></div></div>
+<div class="block"><h2>Mon bilan</h2><div class="prose"><p>La logique est bien isolée dans des services. Je dois maintenant l'accompagner de tests automatisés, absents de mon lot.</p></div></div>
+</div>
+<nav class="pager" aria-label="Autres réalisations"><a href="projet-pochette.html">Précédent : Pochette</a><a href="projet-oracle-objet.html">Suivant : Bases de données Oracle</a></nav>
+</article>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+<div class="split">
+<div><h2>Me contacter</h2><p>Je cherche un stage de 16 semaines à partir du 5 avril 2027, à Montpellier.</p>
+<ul><li><a href="mailto:mithalalshiven@gmail.com">mithalalshiven@gmail.com</a></li><li><a href="tel:+33633911573">06 33 91 15 73</a></li><li><a href="https://www.linkedin.com/in/shiven-raj-mithalal-7871b6347">LinkedIn</a></li><li><a href="https://github.com/shiven-29">GitHub</a></li></ul></div>
+<form action="https://formspree.io/f/meerepla" method="POST">
+<label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+<label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="full">Message<textarea name="message" required></textarea></label>
+<button class="btn" type="submit">Envoyer le message</button>
+</form>
+</div>
+<p class="legal">Portfolio de BUT Informatique, IUT de Montpellier-Sète, 2026-2027.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécurité et PCA, Shiven Raj Mithalal</title>
+<meta name="claude:search" content="Portfolio numérique d'un étudiant en BUT Informatique : présentation, compétences du référentiel avec apprentissages critiques et preuves, fiches de projets et CV. Pages sobres gris argent et encre, avec un accent grenat et des poinçons octogonaux pour chaque compétence.">
+<meta name="description" content="Repérer les failles d&#x27;une architecture d&#x27;entreprise, proposer des mesures et préparer la reprise après incident.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%238e1537' d='M28 0h44l28 28v44l-28 28H28L0 72V28z'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='900' font-size='50' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Shiven Raj Mithalal</a><nav aria-label="Menu principal"><ul class="nav"><li><a href="index.html">Accueil</a></li><li><a href="portfolio.html">Portfolio d'apprentissage</a></li><li><a href="realisations.html" aria-current="page">Réalisations</a></li><li><a href="CV-Shiven.pdf">CV</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<main id="contenu">
+<article class="wrap">
+<div class="page-head"><h1>Audit de sécurité et continuité d'activité</h1><p class="lead">Repérer les failles d'une architecture d'entreprise, proposer des mesures et préparer la reprise après incident.</p><div class="marks" style="margin-top:1.5rem"><a class="mark " href="portfolio.html#c3" title="Compétence 3 : Administrer des systèmes informatiques communicants"><span aria-hidden="true">C3</span><span class="sr">Compétence 3 : Administrer des systèmes informatiques communicants</span></a><a class="mark " href="portfolio.html#c5" title="Compétence 5 : Conduire un projet"><span aria-hidden="true">C5</span><span class="sr">Compétence 5 : Conduire un projet</span></a></div></div>
+<dl class="facts"><div><dt>Cadre</dt><dd>Travaux dirigés de BUT3</dd></div><div><dt>Durée</dt><dd>Octobre à décembre 2026</dd></div><div><dt>Équipe</dt><dd>Individuel</dd></div><div><dt>Mon rôle</dt><dd>Analyse et recommandations</dd></div></dl>
+<figure class="trace"><div class="table-wrap"><table><thead><tr><th>Point faible</th><th>Risque</th><th>Mesure proposée</th></tr></thead><tbody><tr><td>Routeur sans pare-feu</td><td>Intrusion depuis Internet</td><td>Pare-feu et filtrage</td></tr><tr><td>Serveur exposé sur le réseau du PGI</td><td>Propagation d'une attaque</td><td>Séparer les réseaux</td></tr><tr><td>Échanges siège et salons en clair</td><td>Interception</td><td>VPN et HTTPS</td></tr><tr><td>Serveur PGI unique</td><td>Arrêt de l'activité</td><td>Sauvegardes et secours</td></tr></tbody></table></div><figcaption>Extrait de mon analyse du TD « Architecture et sécurité ».</figcaption></figure>
+
+<div style="margin-top:3rem">
+<div class="block"><h2>Contexte</h2><div class="prose"><p>Étude d'une entreprise avec un siège et des salons distants : routeur, serveur web et messagerie, serveur PGI, postes Windows.</p><p>En amont, un travail sur le plan de continuité d'activité (PCA) : activités critiques, durée d'arrêt et perte de données tolérables, coût.</p></div></div>
+<div class="block"><h2>Contraintes</h2><div class="prose"><ul><li>Des salariés peu formés à l'informatique</li><li>Une seule liaison Internet</li><li>Des mesures proportionnées à leur coût</li></ul></div></div>
+<div class="block"><h2>Ce que j'ai fait</h2><div class="prose"><ul><li>Inventaire des risques sur chaque élément du schéma</li><li>Mesures : pare-feu, isolement du serveur exposé, VPN, sauvegardes, double authentification, formation</li><li>Démarche de PCA : analyse d'impact, scénarios, déclenchement, tests</li></ul></div></div>
+<div class="block"><h2>Une difficulté</h2><div class="prose"><p>Le serveur accessible depuis Internet partageait le réseau du PGI : un seul piratage exposait toute l'entreprise.</p><p><strong>Ma réponse :</strong> J'ai recommandé de l'isoler, puis de combiner les protections : aucune ne suffit seule.</p></div></div>
+<div class="block"><h2>Compétences techniques</h2><div class="prose"><ul><li>Architecture réseau et sécurité</li><li>Analyse de risques, PCA</li></ul></div></div>
+<div class="block"><h2>Compétences humaines</h2><div class="prose"><ul><li>Expliquer un risque technique avec des mots simples</li><li>Relier une mesure à son coût</li></ul></div></div>
+<div class="block"><h2>Apprentissages critiques</h2><div class="prose"><ul><li>C3 niveau 2, AC 3</li><li>C5 niveau 2, AC 3</li></ul><p><a href="portfolio.html">Voir le détail dans le portfolio d’apprentissage</a></p></div></div>
+<div class="block"><h2>Mon bilan</h2><div class="prose"><p>L'étude reste sur papier. Je veux monter cette architecture en machines virtuelles pour vérifier les règles de filtrage.</p></div></div>
+</div>
+<nav class="pager" aria-label="Autres réalisations"><a href="projet-oracle-objet.html">Précédent : Bases de données Oracle</a><a href="projet-stage-triotech.html">Suivant : Stage Triotech</a></nav>
+</article>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+<div class="split">
+<div><h2>Me contacter</h2><p>Je cherche un stage de 16 semaines à partir du 5 avril 2027, à Montpellier.</p>
+<ul><li><a href="mailto:mithalalshiven@gmail.com">mithalalshiven@gmail.com</a></li><li><a href="tel:+33633911573">06 33 91 15 73</a></li><li><a href="https://www.linkedin.com/in/shiven-raj-mithalal-7871b6347">LinkedIn</a></li><li><a href="https://github.com/shiven-29">GitHub</a></li></ul></div>
+<form action="https://formspree.io/f/meerepla" method="POST">
+<label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+<label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="full">Message<textarea name="message" required></textarea></label>
+<button class="btn" type="submit">Envoyer le message</button>
+</form>
+</div>
+<p class="legal">Portfolio de BUT Informatique, IUT de Montpellier-Sète, 2026-2027.</p>
+</div></footer>
+</body>
+</html>
